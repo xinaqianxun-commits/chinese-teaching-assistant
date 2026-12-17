@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Information Gap 工作單生成器</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", sans-serif;
+    background: #f3f6fa;
+    color: #333;
+}
+
+header {
+    background: #294968;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 10px;
+}
+
+header p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+
+h2 {
+    color: #294968;
+    font-size: 20px;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 18px 0 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd5df;
+    border-radius: 7px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+button {
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 8px 5px 0 0;
+}
+
+.generate {
+    background: #294968;
+    color: white;
+}
+
+.copy {
+    background: #4d8b78;
+    color: white;
+}
+
+.clear {
+    background: #e6e9ed;
+    color: #333;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+#result {
+    white-space: pre-wrap;
+    line-height: 1.7;
+    background: #f7f9fb;
+    border: 1px solid #dce3ea;
+    border-radius: 7px;
+    padding: 18px;
+    min-height: 100px;
+    font-size: 14px;
+}
+
+.note {
+    color: #687887;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #294968;
+    text-decoration: none;
+    font-weight: bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Information Gap 工作單生成器</h1>
+    <p>Information Gap Worksheet Generator</p>
+</header>
+
+<div class="container">
+
+<a class="back" href="../index.html">← 返回首頁</a>
+
+<div class="card">
+
+    <h2>一、活動基本資料</h2>
+
+    <label>活動主題</label>
+    <input type="text" id="topic"
+    placeholder="例如：週末計畫、購物、餐廳點餐">
+
+    <label>學生程度</label>
+    <select id="level">
+        <option value="A1 初級">A1 初級</option>
+        <option value="A2 初級">A2 初級</option>
+        <option value="B1 中級">B1 中級</option>
+        <option value="B2 中高級">B2 中高級</option>
+    </select>
+
+    <label>學生人數</label>
+    <input type="number" id="students"
+    min="2" placeholder="例如：20">
+
+    <label>活動時間</label>
+    <select id="time">
+        <option value="10 分鐘">10 分鐘</option>
+        <option value="15 分鐘">15 分鐘</option>
+        <option value="20 分鐘">20 分鐘</option>
+        <option value="30 分鐘">30 分鐘</option>
+    </select>
+
+</div>
+
+<div class="card">
+
+    <h2>二、活動內容設計</h2>
+
+    <label>活動情境</label>
+    <textarea id="situation"
+    placeholder="例如：學生A和學生B想安排週末旅行，但是兩個人知道的資訊不同。"></textarea>
+
+    <label>希望學生練習的語法</label>
+    <textarea id="grammar"
+    placeholder="例如：想、要、可以、幾點、在哪裡……"></textarea>
+
+    <label>希望學生使用的詞彙</label>
+    <textarea id="vocabulary"
+    placeholder="例如：星期六、星期日、餐廳、電影、時間、地點。"></textarea>
+
+    <label>其他教學要求</label>
+    <textarea id="extra"
+    placeholder="例如：希望活動有趣、生活化，並且讓每位學生都有開口說中文的機會。"></textarea>
+
+</div>
+
+<div class="card">
+
+    <h2>三、生成工作單</h2>
+
+    <p class="note">
+    系統會根據輸入的條件，生成學生A與學生B不同的資訊，
+    並設計提問句型與活動流程。
+    </p>
+
+    <button class="generate" onclick="generatePrompt()">
+        生成工作單提示詞
+    </button>
+
+    <button class="clear" onclick="clearAll()">
+        清除內容
+    </button>
+
+</div>
+
+<div class="card">
+
+    <h2>四、生成結果</h2>
+
+    <div id="result">
+        請先輸入活動資料，再按下「生成工作單提示詞」。
+    </div>
+
+    <button class="copy" onclick="copyResult()">
+        複製提示詞
+    </button>
+
+</div>
+
+</div>
+
+<script>
+
+function generatePrompt() {
+
+    const topic = document.getElementById("topic").value.trim();
+    const level = document.getElementById("level").value;
+    const students = document.getElementById("students").value;
+    const time = document.getElementById("time").value;
+    const situation = document.getElementById("situation").value.trim();
+    const grammar = document.getElementById("grammar").value.trim();
+    const vocabulary = document.getElementById("vocabulary").value.trim();
+    const extra = document.getElementById("extra").value.trim();
+
+    if (!topic || !students || !situation) {
+        alert("請填寫活動主題、學生人數及活動情境！");
+        return;
+    }
+
+    const prompt = `
+你是一位專業的華語教師，擅長設計互動式語言教學活動。
+
+請根據以下條件，設計一份 Information Gap（資訊差）教學活動與工作單。
+
+【一、活動基本資料】
+
+活動主題：${topic}
+學生程度：${level}
+學生人數：${students}
+活動時間：${time}
+
+【二、活動情境】
+
+${situation}
+
+【三、語言學習目標】
+
+希望練習的語法：
+${grammar || "請依照活動主題設計適合的語法。"}
+
+希望使用的詞彙：
+${vocabulary || "請依照活動主題設計適合的詞彙。"}
+
+其他教學要求：
+${extra || "無特別要求。"}
+
+【四、請設計以下內容】
+
+1. 活動目標
+   - 說明學生透過活動可以學習什麼。
+   - 說明活動如何練習中文口語表達。
+
+2. 活動情境
+   - 設計符合學生程度的生活化情境。
+   - 清楚說明學生需要完成的任務。
+
+3. 學生A工作單
+   - 提供學生A專屬的資訊。
+   - 保留部分未知資訊，讓學生必須向學生B提問。
+
+4. 學生B工作單
+   - 提供與學生A不同的資訊。
+   - 保留部分未知資訊，讓學生必須向學生A提問。
+   - 不可以直接提供學生A需要的全部答案。
+
+5. 提問句型
+   - 提供學生可以使用的中文問句。
+   - 提供適合程度的回答範例。
+   - 盡量使用本次活動的目標語法與詞彙。
+
+6. 活動進行流程
+   - 說明教師如何介紹活動。
+   - 說明學生如何分組及交換資訊。
+   - 說明學生如何完成最後的任務。
+
+7. 活動完成後的檢核
+   - 設計簡單的成果確認方式。
+   - 提供教師可以使用的評量重點。
+
+【五、重要設計原則】
+
+1. 學生A與學生B必須持有不同資訊。
+2. 兩位學生都必須透過中文提問才能完成任務。
+3. 不可以讓任何一方單獨看完自己的工作單就得到全部答案。
+4. 工作單內容要清楚，方便直接列印使用。
+5. 請依照${level}學生的程度調整詞彙及句型。
+6. 請使用繁體中文。
+7. 請分別呈現學生A與學生B的工作單，不要將兩份內容混在一起。
+
+請開始設計完整的 Information Gap 教學活動。
+`;
+
+    document.getElementById("result").textContent = prompt;
+}
+
+function copyResult() {
+
+    const result = document.getElementById("result").textContent;
+
+    if (!result || result.includes("請先輸入活動資料")) {
+        alert("目前沒有可以複製的內容！");
+        return;
+    }
+
+    navigator.clipboard.writeText(result)
+    .then(() => {
+        alert("提示詞已成功複製！");
+    })
+    .catch(() => {
+        alert("複製失敗，請手動選取文字複製。");
+    });
+}
+
+function clearAll() {
+
+    document.getElementById("topic").value = "";
+    document.getElementById("level").value = "A1 初級";
+    document.getElementById("students").value = "";
+    document.getElementById("time").value = "10 分鐘";
+    document.getElementById("situation").value = "";
+    document.getElementById("grammar").value = "";
+    document.getElementById("vocabulary").value = "";
+    document.getElementById("extra").value = "";
+
+    document.getElementById("result").textContent =
+    "請先輸入活動資料，再按下「生成工作單提示詞」。";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,392 @@
+?variant="standard" title="TOOL 02 HTMLコード" id="82519"}
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>語法點簡報與教學活動生成器</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", sans-serif;
+    background: #f3f6fa;
+    color: #26364a;
+}
+
+header {
+    background: #294968;
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+header p {
+    color: #dce8f2;
+}
+
+main {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 18px 0 8px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd6e0;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+textarea {
+    min-height: 80px;
+}
+
+button {
+    background: #355f85;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #244968;
+}
+
+.secondary {
+    background: #73869a;
+    margin-left: 8px;
+}
+
+#result {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #f5f8fb;
+    padding: 18px;
+    border-radius: 8px;
+    line-height: 1.8;
+    min-height: 100px;
+}
+
+.note {
+    color: #718096;
+    font-size: 13px;
+}
+
+.back {
+    color: #567b9e;
+    text-decoration: none;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>語法點簡報與教學活動生成器</h1>
+    <p>Grammar Presentation & Teaching Activity Generator</p>
+</header>
+
+<main>
+
+<section class="card">
+
+    <a href="../index.html" class="back">
+        ← 返回首頁
+    </a>
+
+    <h2>語法教學設定</h2>
+
+    <p class="note">
+        輸入文法資訊，系統將幫助你設計完整的華語文法課程。
+    </p>
+
+    <label for="grammar">教學語法點</label>
+    <input
+        type="text"
+        id="grammar"
+        placeholder="例如：因為……所以……、雖然……但是……"
+    >
+
+    <label for="meaning">語法意思與用法</label>
+    <textarea
+        id="meaning"
+        placeholder="請輸入文法的意思、使用方式或相關說明。"
+    ></textarea>
+
+    <label for="level">學生程度</label>
+    <select id="level">
+        <option>A1－入門級</option>
+        <option selected>A2－基礎級</option>
+        <option>B1－進階級</option>
+        <option>B2－高階級</option>
+    </select>
+
+    <label for="students">學生人數</label>
+    <select id="students">
+        <option>1－5人</option>
+        <option selected>6－15人</option>
+        <option>16－25人</option>
+        <option>26人以上</option>
+    </select>
+
+    <label for="time">教學時間</label>
+    <select id="time">
+        <option>15分鐘</option>
+        <option>30分鐘</option>
+        <option selected>50分鐘</option>
+        <option>90分鐘</option>
+    </select>
+
+    <label for="focus">教學重點</label>
+    <select id="focus">
+        <option>文法理解</option>
+        <option>口語表達</option>
+        <option>句型練習</option>
+        <option>綜合應用</option>
+    </select>
+
+    <label for="difficulty">教學難點</label>
+    <textarea
+        id="difficulty"
+        placeholder="例如：學生容易混淆「因為」和「所以」的位置。"
+    ></textarea>
+
+    <label for="goal">教學目標</label>
+    <textarea
+        id="goal"
+        placeholder="例如：學生能夠使用目標句型表達原因與結果。"
+    ></textarea>
+
+    <button type="button" onclick="generate()">
+        生成教學提示詞
+    </button>
+
+</section>
+
+<section class="card">
+
+    <h2>生成結果</h2>
+
+    <div id="result">
+        生成的提示詞將顯示在這裡。
+    </div>
+
+    <button type="button" onclick="copyResult()">
+        複製提示詞
+    </button>
+
+    <button
+        type="button"
+        class="secondary"
+        onclick="clearResult()">
+        清除
+    </button>
+
+    <p class="note">
+        複製後，可以貼到AI工具中，生成完整的文法教學內容。
+    </p>
+
+</section>
+
+</main>
+
+<script>
+
+let generatedPrompt = "";
+
+function generate() {
+
+    const grammar = document.getElementById("grammar").value.trim();
+    const meaning = document.getElementById("meaning").value.trim();
+    const level = document.getElementById("level").value;
+    const students = document.getElementById("students").value;
+    const time = document.getElementById("time").value;
+    const focus = document.getElementById("focus").value;
+    const difficulty = document.getElementById("difficulty").value.trim();
+    const goal = document.getElementById("goal").value.trim();
+
+    if (!grammar) {
+        alert("請輸入教學語法點！");
+        return;
+    }
+
+    if (!meaning) {
+        alert("請輸入語法意思與用法！");
+        return;
+    }
+
+    const prompt = `
+你是一位專業的華語教師與課程設計師。
+
+請根據以下資料，設計一份完整且實用的華語語法教學課程。
+
+【一、基本資料】
+
+教學語法點：${grammar}
+語法意思與用法：${meaning}
+學生程度：${level}
+學生人數：${students}
+教學時間：${time}
+教學重點：${focus}
+教學難點：${difficulty || "請根據目標語法分析可能的學習困難"}
+教學目標：${goal || "讓學生理解並正確使用目標語法"}
+
+【二、文法解說】
+
+請提供：
+1. 語法的基本意思。
+2. 語法結構與使用方式。
+3. 使用時需要注意的地方。
+4. 學生容易犯的錯誤。
+5. 與相似語法的比較（如果適用）。
+
+請使用符合${level}程度的語言說明。
+
+【三、例句設計】
+
+請設計：
+1. 三個簡單例句。
+2. 三個生活情境例句。
+3. 兩個進階應用例句。
+
+每個例句都需要附上日常生活中的使用情境。
+
+【四、練習題設計】
+
+請設計以下練習：
+1. 選擇題三題。
+2. 填空題三題。
+3. 句子排列題兩題。
+4. 造句練習兩題。
+
+請另外提供正確答案與簡單解析。
+
+【五、PPT簡報設計】
+
+請規劃一份適合課堂使用的教學簡報。
+
+每張投影片請包含：
+- 投影片標題
+- 教學重點
+- 文字內容
+- 例句
+- 圖片或插圖建議
+
+請讓簡報內容清楚、有層次，避免文字過多。
+
+【六、課堂教學流程】
+
+請依照${time}的教學時間安排：
+
+1. 暖身活動。
+2. 文法引導。
+3. 文法解說。
+4. 例句練習。
+5. 學生互動活動。
+6. 課堂總結。
+
+請標示每個階段的時間。
+
+【七、互動教學活動】
+
+請設計兩個適合${students}學生的互動活動。
+
+活動需要包含：
+- 活動名稱
+- 活動目的
+- 活動規則
+- 教師指示
+- 學生需要完成的任務
+
+【八、教學評量】
+
+請設計簡單的課堂評量方式，確認學生是否能正確理解及使用目標語法。
+
+【九、輸出要求】
+
+1. 全部使用繁體中文。
+2. 符合${level}學生的學習程度。
+3. 例句必須自然、正確且符合生活情境。
+4. 教學內容必須符合目標語法的實際用法。
+5. 各部分請清楚分段。
+6. 請以教師能直接用於備課的形式呈現。
+
+`;
+
+    generatedPrompt = prompt.trim();
+
+    document.getElementById("result").textContent =
+        generatedPrompt;
+}
+
+async function copyResult() {
+
+    if (!generatedPrompt) {
+        alert("請先生成教學提示詞！");
+        return;
+    }
+
+    try {
+
+        await navigator.clipboard.writeText(generatedPrompt);
+        alert("已成功複製！");
+
+    } catch (error) {
+
+        const textarea = document.createElement("textarea");
+        textarea.value = generatedPrompt;
+
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        const copied = document.execCommand("copy");
+
+        textarea.remove();
+
+        if (copied) {
+            alert("已成功複製！");
+        } else {
+            alert("複製失敗，請手動複製。");
+        }
+    }
+}
+
+function clearResult() {
+
+    generatedPrompt = "";
+
+    document.getElementById("result").textContent =
+        "生成的提示詞將顯示在這裡。";
+}
+
+</script>
+
+</body>
+</html>

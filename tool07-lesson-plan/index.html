@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>華語教案設計生成器</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", sans-serif;
+    background: #f3f6fa;
+    color: #333;
+}
+
+header {
+    background: #294968;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 10px;
+}
+
+header p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+
+h2 {
+    color: #294968;
+    font-size: 20px;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 18px 0 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd5df;
+    border-radius: 7px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+button {
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 8px 5px 0 0;
+}
+
+.generate {
+    background: #294968;
+    color: white;
+}
+
+.copy {
+    background: #4d8b78;
+    color: white;
+}
+
+.clear {
+    background: #e6e9ed;
+    color: #333;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+#result {
+    white-space: pre-wrap;
+    line-height: 1.7;
+    background: #f7f9fb;
+    border: 1px solid #dce3ea;
+    border-radius: 7px;
+    padding: 18px;
+    min-height: 100px;
+    font-size: 14px;
+}
+
+.note {
+    color: #687887;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #294968;
+    text-decoration: none;
+    font-weight: bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>華語教案設計生成器</h1>
+    <p>Chinese Lesson Plan Generator</p>
+</header>
+
+<div class="container">
+
+<a class="back" href="../index.html">← 返回首頁</a>
+
+<div class="card">
+
+    <h2>一、基本教學資料</h2>
+
+    <label>課程主題</label>
+    <input type="text" id="topic"
+    placeholder="例如：我的一天、購物、交通">
+
+    <label>學生程度</label>
+    <select id="level">
+        <option value="A1 初級">A1 初級</option>
+        <option value="A2 初級">A2 初級</option>
+        <option value="B1 中級">B1 中級</option>
+        <option value="B2 中高級">B2 中高級</option>
+    </select>
+
+    <label>學生人數</label>
+    <input type="number" id="students"
+    min="1" placeholder="例如：20">
+
+    <label>教學時間</label>
+    <select id="time">
+        <option value="30 分鐘">30 分鐘</option>
+        <option value="45 分鐘">45 分鐘</option>
+        <option value="50 分鐘">50 分鐘</option>
+        <option value="60 分鐘">60 分鐘</option>
+        <option value="90 分鐘">90 分鐘</option>
+    </select>
+
+    <label>學生年齡</label>
+    <select id="age">
+        <option value="兒童">兒童</option>
+        <option value="青少年">青少年</option>
+        <option value="大學生">大學生</option>
+        <option value="成人">成人</option>
+    </select>
+
+</div>
+
+<div class="card">
+
+    <h2>二、教學內容</h2>
+
+    <label>本課生詞</label>
+    <textarea id="vocabulary"
+    placeholder="例如：起床、吃早餐、上課、回家、睡覺。"></textarea>
+
+    <label>本課語法</label>
+    <textarea id="grammar"
+    placeholder="例如：先……再……、每天都……、正在……"></textarea>
+
+    <label>教材或課文內容</label>
+    <textarea id="material"
+    placeholder="可以貼上課文內容，或簡單說明教材內容。"></textarea>
+
+    <label>教學重點</label>
+    <textarea id="focus"
+    placeholder="例如：學生能夠使用時間詞描述一天的生活。"></textarea>
+
+</div>
+
+<div class="card">
+
+    <h2>三、教學活動設計</h2>
+
+    <label>希望使用的教學方式</label>
+    <select id="method">
+        <option value="溝通式教學">溝通式教學</option>
+        <option value="任務型教學">任務型教學</option>
+        <option value="遊戲式教學">遊戲式教學</option>
+        <option value="合作學習">合作學習</option>
+        <option value="多元教學方式結合">多元教學方式結合</option>
+    </select>
+
+    <label>希望安排的課堂活動</label>
+    <textarea id="activity"
+    placeholder="例如：兩人對話、角色扮演、分組競賽、資訊差活動。"></textarea>
+
+    <label>其他教學要求</label>
+    <textarea id="extra"
+    placeholder="例如：希望學生多開口說中文，減少教師單方面講解的時間。"></textarea>
+
+</div>
+
+<div class="card">
+
+    <h2>四、生成教案</h2>
+
+    <p class="note">
+    系統會根據輸入的資料，設計完整的華語課程教案，
+    包含教學目標、教學流程、師生互動及學習評量。
+    </p>
+
+    <button class="generate" onclick="generatePrompt()">
+        生成教案提示詞
+    </button>
+
+    <button class="clear" onclick="clearAll()">
+        清除內容
+    </button>
+
+</div>
+
+<div class="card">
+
+    <h2>五、生成結果</h2>
+
+    <div id="result">
+        請先輸入教學資料，再按下「生成教案提示詞」。
+    </div>
+
+    <button class="copy" onclick="copyResult()">
+        複製提示詞
+    </button>
+
+</div>
+
+</div>
+
+<script>
+
+function generatePrompt() {
+
+    const topic = document.getElementById("topic").value.trim();
+    const level = document.getElementById("level").value;
+    const students = document.getElementById("students").value;
+    const time = document.getElementById("time").value;
+    const age = document.getElementById("age").value;
+    const vocabulary = document.getElementById("vocabulary").value.trim();
+    const grammar = document.getElementById("grammar").value.trim();
+    const material = document.getElementById("material").value.trim();
+    const focus = document.getElementById("focus").value.trim();
+    const method = document.getElementById("method").value;
+    const activity = document.getElementById("activity").value.trim();
+    const extra = document.getElementById("extra").value.trim();
+
+    if (!topic || !students || !focus) {
+        alert("請填寫課程主題、學生人數及教學重點！");
+        return;
+    }
+
+    const prompt = `
+你是一位專業的華語教師，擅長課程設計、教學活動規劃及課堂經營。
+
+請根據以下條件，設計一份完整且實際可操作的華語教學教案。
+
+【一、基本教學資料】
+
+課程主題：${topic}
+學生程度：${level}
+學生人數：${students}
+教學時間：${time}
+學生年齡：${age}
+
+【二、教學內容】
+
+本課生詞：
+${vocabulary || "請依照課程主題設計適合的生詞。"}
+
+本課語法：
+${grammar || "請依照課程主題設計適合的語法。"}
+
+教材或課文內容：
+${material || "未提供，請依照課程主題設計教學內容。"}
+
+教學重點：
+${focus}
+
+【三、教學活動需求】
+
+希望使用的教學方式：
+${method}
+
+希望安排的課堂活動：
+${activity || "請設計適合學生程度的互動活動。"}
+
+其他教學要求：
+${extra || "無特別要求。"}
+
+【四、請依照以下架構設計教案】
+
+1. 教學基本資料
+   - 課程主題
+   - 學生程度
+   - 教學時間
+   - 教學對象
+
+2. 教學目標
+   - 認知目標
+   - 技能目標
+   - 情意目標
+   - 說明學生完成課程後應具備的能力。
+
+3. 教學重點與難點
+   - 整理本課重要生詞及語法。
+   - 預測學生可能遇到的學習困難。
+   - 提供教師的解決方法。
+
+4. 教學準備
+   - 教師需要準備的教材及教具。
+   - 可以使用的圖片、簡報或學習單。
+
+5. 教學流程
+
+   請將課程分成以下階段：
+
+   （一）暖身與導入
+   - 引起學生的學習動機。
+   - 連結學生的生活經驗。
+
+   （二）內容講解
+   - 說明本課生詞及語法。
+   - 提供簡單易懂的例句。
+
+   （三）引導練習
+   - 設計教師帶領的練習。
+   - 確認學生是否理解教學內容。
+
+   （四）溝通活動
+   - 安排學生進行口語互動。
+   - 鼓勵學生實際運用本課語言。
+
+   （五）總結與評量
+   - 複習本課重點。
+   - 確認學生是否達成學習目標。
+
+6. 教師與學生的活動
+   - 清楚區分教師活動與學生活動。
+   - 說明每個階段的教學方式。
+   - 使用表格整理。
+
+7. 學習評量
+   - 設計簡單的口語或書面評量。
+   - 提供評量標準。
+   - 說明如何確認學生的學習成果。
+
+【五、教案設計原則】
+
+1. 教案內容必須符合${level}學生的程度。
+2. 教學時間總和必須符合${time}。
+3. 活動必須符合學生的年齡與人數。
+4. 不要只有教師講解，應安排學生實際參與。
+5. 教學流程必須清楚且容易執行。
+6. 請使用繁體中文。
+7. 請使用表格整理教學時間、教師活動及學生活動。
+
+請開始設計完整的華語教學教案。
+`;
+
+    document.getElementById("result").textContent = prompt;
+}
+
+function copyResult() {
+
+    const result = document.getElementById("result").textContent;
+
+    if (!result || result.includes("請先輸入教學資料")) {
+        alert("目前沒有可以複製的內容！");
+        return;
+    }
+
+    navigator.clipboard.writeText(result)
+    .then(() => {
+        alert("提示詞已成功複製！");
+    })
+    .catch(() => {
+        alert("複製失敗，請手動選取文字複製。");
+    });
+}
+
+function clearAll() {
+
+    document.getElementById("topic").value = "";
+    document.getElementById("level").value = "A1 初級";
+    document.getElementById("students").value = "";
+    document.getElementById("time").value = "30 分鐘";
+    document.getElementById("age").value = "兒童";
+    document.getElementById("vocabulary").value = "";
+    document.getElementById("grammar").value = "";
+    document.getElementById("material").value = "";
+    document.getElementById("focus").value = "";
+    document.getElementById("method").value = "溝通式教學";
+    document.getElementById("activity").value = "";
+    document.getElementById("extra").value = "";
+
+    document.getElementById("result").textContent =
+    "請先輸入教學資料，再按下「生成教案提示詞」。";
+}
+
+</script>
+
+</body>
+</html>

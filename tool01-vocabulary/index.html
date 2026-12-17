@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>語法點簡報製作提示詞生成器</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Microsoft JhengHei", sans-serif;
+  background: #f3f6fa;
+  color: #26364a;
+}
+
+header {
+  background: #294968;
+  color: white;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+header h1 { margin: 0 0 10px; }
+header p { color: #dce8f2; }
+
+main {
+  max-width: 850px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px #253b550c;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 18px 0 8px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccd6e0;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+textarea { min-height: 90px; }
+
+button {
+  background: #355f85;
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  margin-top: 15px;
+}
+
+button:hover { background: #244968; }
+
+.secondary {
+  background: #73869a;
+  margin-left: 8px;
+}
+
+#result {
+  white-space: pre-wrap;
+  background: #f5f8fb;
+  padding: 18px;
+  border-radius: 8px;
+  line-height: 1.8;
+  min-height: 100px;
+}
+
+.note {
+  color: #718096;
+  font-size: 13px;
+}
+
+.back {
+  color: #567b9e;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>語法點簡報製作提示詞生成器</h1>
+  <p>Grammar Presentation Prompt Generator</p>
+</header>
+
+<main>
+
+<section class="card">
+
+<a href="../index.html" class="back">← 返回首頁</a>
+
+<h2>教學資料設定</h2>
+
+<p class="note">
+輸入語法資訊，自動生成完整的華語語法教學簡報提示詞。
+</p>
+
+<label>語法點</label>
+<input id="grammar" placeholder="例如：雖然……但是……">
+
+<label>學生程度</label>
+<select id="level">
+<option>A1－入門級</option>
+<option selected>A2－基礎級</option>
+<option>B1－進階級</option>
+<option>B2－高階級</option>
+</select>
+
+<label>學生母語</label>
+<input id="language" value="日語">
+
+<label>教學時間</label>
+<select id="duration">
+<option>15分鐘</option>
+<option>30分鐘</option>
+<option selected>50分鐘</option>
+<option>90分鐘</option>
+</select>
+
+<label>教學主題或情境</label>
+<input id="topic" placeholder="例如：日常生活、購物、旅遊">
+
+<label>教學目標</label>
+<textarea id="goal"
+placeholder="例如：學生能正確使用雖然……但是……表達轉折關係。"></textarea>
+
+<label>教學重點</label>
+<select id="focus">
+<option>語法結構與句型理解</option>
+<option>語法意義與使用情境</option>
+<option>例句分析與句型練習</option>
+<option>常見錯誤與語法比較</option>
+<option>日常會話中的實際應用</option>
+<option>綜合能力訓練</option>
+</select>
+
+<label>簡報風格</label>
+<select id="style">
+<option>簡潔清楚的教學風格</option>
+<option>活潑有趣的互動風格</option>
+<option>圖片為主的視覺教學風格</option>
+<option>正式專業的學術風格</option>
+</select>
+
+<button onclick="generate()">生成提示詞</button>
+
+</section>
+
+<section class="card">
+
+<h2>生成結果</h2>
+
+<div id="result">生成的提示詞將顯示在這裡。</div>
+
+<button onclick="copyResult()">複製提示詞</button>
+<button class="secondary" onclick="clearResult()">清除</button>
+
+<p class="note">
+複製後，可以貼到 ChatGPT 等 AI 工具製作語法教學簡報。
+</p>
+
+</section>
+
+</main>
+
+<script>
+
+function generate() {
+
+const grammar = document.getElementById("grammar").value.trim();
+const level = document.getElementById("level").value;
+const language = document.getElementById("language").value.trim();
+const duration = document.getElementById("duration").value;
+const topic = document.getElementById("topic").value.trim();
+const goal = document.getElementById("goal").value.trim();
+const focus = document.getElementById("focus").value;
+const style = document.getElementById("style").value;
+
+if (!grammar) {
+alert("請先輸入語法點！");
+return;
+}
+
+if (!language) {
+alert("請輸入學生母語！");
+return;
+}
+
+const prompt = `
+你是一位專業的對外華語教師、語法教學設計師與教材設計師。
+
+請根據以下資訊，設計一份完整、清楚且適合學生程度的華語語法教學簡報。
+
+【一、教學基本資料】
+
+語法點：${grammar}
+學生程度：${level}
+學生母語：${language}
+教學時間：${duration}
+教學主題：${topic || "依照語法點決定"}
+教學目標：${goal || "幫助學生理解並正確使用此語法"}
+教學重點：${focus}
+
+【二、語法分析】
+
+請詳細說明：
+
+1. 語法的基本結構。
+2. 語法的意思與功能。
+3. 使用時機與適用情境。
+4. 句型中的詞語排列順序。
+5. 符合學生程度的中文例句。
+6. 例句的${language}翻譯。
+7. 與相似語法的比較。
+8. 學生容易出現的錯誤。
+
+注意：
+語法解釋必須正確。
+如果有不同的使用限制，請清楚說明。
+不可為了簡化而提供錯誤的語法規則。
+
+【三、簡報內容設計】
+
+請按照以下順序設計投影片：
+
+第1頁：課程標題與學習目標。
+
+第2頁：生活情境導入，利用圖片或問題引起學生興趣。
+
+第3頁：語法的基本意思與使用情境。
+
+第4頁：語法結構與句型說明。
+
+第5頁：正確例句與句子分析。
+
+第6頁：相似語法比較。
+
+第7頁：常見錯誤與修正。
+
+第8頁：課堂互動活動。
+
+第9頁：語法練習題。
+
+第10頁：情境會話練習。
+
+第11頁：課程總結。
+
+請依照實際教學需要調整投影片數量。
+
+【四、教學活動設計】
+
+請設計三種活動：
+
+1. 個人活動：讓學生練習語法結構。
+2. 雙人活動：透過問答或對話使用語法。
+3. 情境活動：讓學生在真實生活情境中運用語法。
+
+活動必須符合${level}學生的程度。
+
+【五、練習題設計】
+
+請設計至少5題不同形式的練習：
+
+1. 選擇題。
+2. 填空題。
+3. 句子重組。
+4. 錯誤訂正。
+5. 情境造句。
+
+最後提供完整答案與解釋。
+
+【六、教師備課補充】
+
+另外提供：
+
+1. 教師講解語法時可以使用的說明方式。
+2. 學生可能遇到的困難。
+3. 教師可以提出的引導問題。
+4. 教學時間分配。
+5. 活動進行方式。
+6. 如何確認學生是否真正理解語法。
+
+【七、簡報設計要求】
+
+簡報風格：${style}
+
+- 使用繁體中文。
+- 重要語法結構必須清楚標示。
+- 每張投影片不要放入太多文字。
+- 使用表格比較相似語法。
+- 提供適合的圖片建議。
+- 例句必須自然且符合實際使用情境。
+- 內容必須符合學生程度。
+- 教師備課資料與學生簡報內容請分開呈現。
+
+請按照投影片順序，輸出完整的簡報內容。
+`;
+
+document.getElementById("result").textContent = prompt.trim();
+
+}
+
+function copyResult() {
+
+const result = document.getElementById("result").textContent;
+
+if (result === "生成的提示詞將顯示在這裡。") {
+alert("請先生成提示詞！");
+return;
+}
+
+navigator.clipboard.writeText(result)
+.then(() => alert("已成功複製！"))
+.catch(() => alert("複製失敗，請手動複製。"));
+
+}
+
+function clearResult() {
+
+document.getElementById("result").textContent =
+"生成的提示詞將顯示在這裡。";
+
+}
+
+</script>
+
+</body>
+</html>
+```

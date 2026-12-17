@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教材比對與分析助手</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", sans-serif;
+    background: #f3f6fa;
+    color: #333;
+}
+
+header {
+    background: #294968;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 10px;
+}
+
+header p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+
+h2 {
+    color: #294968;
+    font-size: 20px;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 18px 0 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd5df;
+    border-radius: 7px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+button {
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 8px 5px 0 0;
+}
+
+.generate {
+    background: #294968;
+    color: white;
+}
+
+.copy {
+    background: #4d8b78;
+    color: white;
+}
+
+.clear {
+    background: #e6e9ed;
+    color: #333;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+#result {
+    white-space: pre-wrap;
+    line-height: 1.7;
+    background: #f7f9fb;
+    border: 1px solid #dce3ea;
+    border-radius: 7px;
+    padding: 18px;
+    min-height: 100px;
+    font-size: 14px;
+}
+
+.note {
+    color: #687887;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #294968;
+    text-decoration: none;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>教材比對與分析助手</h1>
+    <p>Textbook Comparison & Analysis Assistant</p>
+</header>
+
+<div class="container">
+
+<a class="back" href="../index.html">← 返回首頁</a>
+
+<div class="card">
+    <h2>一、教材基本資料</h2>
+
+    <label>教材 A 名稱</label>
+    <input type="text" id="bookA" placeholder="例如：當代中文課程">
+
+    <label>教材 B 名稱</label>
+    <input type="text" id="bookB" placeholder="例如：時代華語">
+
+    <label>學生程度</label>
+    <select id="level">
+        <option value="A1 初級">A1 初級</option>
+        <option value="A2 初級">A2 初級</option>
+        <option value="B1 中級">B1 中級</option>
+        <option value="B2 中高級">B2 中高級</option>
+        <option value="C1 高級">C1 高級</option>
+    </select>
+
+    <label>比較的課程主題</label>
+    <input type="text" id="topic" placeholder="例如：日常生活、購物、交通">
+</div>
+
+<div class="card">
+    <h2>二、教材內容輸入</h2>
+
+    <label>教材 A 的內容</label>
+    <textarea id="contentA" placeholder="請貼上教材 A 的課文、生詞或語法內容……"></textarea>
+
+    <label>教材 B 的內容</label>
+    <textarea id="contentB" placeholder="請貼上教材 B 的課文、生詞或語法內容……"></textarea>
+
+    <p class="note">
+        ※ 請盡量提供教材中的實際內容，AI 才能進行更準確的比較。
+    </p>
+</div>
+
+<div class="card">
+    <h2>三、分析需求</h2>
+
+    <label>主要分析方向</label>
+    <select id="focus">
+        <option value="全面分析：生詞、語法、文章難度及教學設計">全面分析</option>
+        <option value="生詞分析：詞彙量、詞頻、難度及實用性">生詞分析</option>
+        <option value="語法分析：語法點、句型及使用方式">語法分析</option>
+        <option value="文章難度分析：句子長度、詞彙及閱讀理解難度">文章難度分析</option>
+        <option value="教學設計分析：教材活動、練習及教學應用">教學設計分析</option>
+    </select>
+
+    <label>教學目標</label>
+    <textarea id="goal" placeholder="例如：希望學生能夠運用課文中的詞彙進行日常對話。"></textarea>
+
+    <button class="generate" onclick="generatePrompt()">生成分析提示詞</button>
+    <button class="clear" onclick="clearAll()">清除內容</button>
+</div>
+
+<div class="card">
+    <h2>四、生成結果</h2>
+
+    <div id="result">請先輸入教材資料，再按下「生成分析提示詞」。</div>
+
+    <button class="copy" onclick="copyResult()">複製提示詞</button>
+</div>
+
+</div>
+
+<script>
+function generatePrompt() {
+
+    const bookA = document.getElementById("bookA").value.trim();
+    const bookB = document.getElementById("bookB").value.trim();
+    const level = document.getElementById("level").value;
+    const topic = document.getElementById("topic").value.trim();
+    const contentA = document.getElementById("contentA").value.trim();
+    const contentB = document.getElementById("contentB").value.trim();
+    const focus = document.getElementById("focus").value;
+    const goal = document.getElementById("goal").value.trim();
+
+    if (!bookA || !bookB || !contentA || !contentB) {
+        alert("請填寫兩本教材名稱，並輸入兩份教材內容！");
+        return;
+    }
+
+    const prompt = `
+你是一位專業的華語教師及教材分析專家。
+
+請根據我提供的兩份教材內容，進行客觀且有條理的教材比較分析。
+
+【一、基本資料】
+教材 A：${bookA}
+教材 B：${bookB}
+學生程度：${level}
+比較主題：${topic || "未指定"}
+
+【二、教材內容】
+
+教材 A：
+${contentA}
+
+教材 B：
+${contentB}
+
+【三、分析需求】
+${focus}
+
+教學目標：
+${goal || "未指定"}
+
+【四、請依照以下架構進行分析】
+
+1. 教材基本資料
+   - 整理兩份教材的主題與內容。
+   - 說明兩份教材的共同點與差異。
+
+2. 生詞使用情況比較
+   - 比較兩份教材的生詞數量與使用情況。
+   - 分析詞彙的生活實用性及學習難度。
+   - 舉出教材中實際出現的例子。
+
+3. 語法使用情況比較
+   - 整理兩份教材出現的主要語法。
+   - 比較語法結構與使用方式。
+   - 說明哪些語法可能對學生較有挑戰。
+
+4. 文章難度分析
+   - 比較句子長度、詞彙難度及文章結構。
+   - 分析內容是否符合${level}學生的學習程度。
+
+5. 教材優缺點比較
+   - 分別整理教材 A 和教材 B 的優點與不足。
+   - 說明兩份教材適合的教學情境。
+
+6. 教師選材建議
+   - 根據學生程度與教學目標提出建議。
+   - 說明選擇教材時需要注意的地方。
+
+【五、分析注意事項】
+
+1. 所有分析必須以我提供的教材內容為依據。
+2. 不可以自行編造教材中沒有出現的生詞或語法。
+3. 如果資料不足，請清楚標示「資料不足，無法判斷」。
+4. 請使用繁體中文回答。
+5. 請使用表格整理兩份教材的差異。
+6. 分析內容應清楚、具體，適合華語文教學相關課程使用。
+
+請開始進行教材比較分析。
+`;
+
+    document.getElementById("result").textContent = prompt;
+}
+
+function copyResult() {
+
+    const result = document.getElementById("result").textContent;
+
+    if (!result || result.includes("請先輸入教材資料")) {
+        alert("目前沒有可以複製的內容！");
+        return;
+    }
+
+    navigator.clipboard.writeText(result)
+        .then(() => {
+            alert("提示詞已成功複製！");
+        })
+        .catch(() => {
+            alert("複製失敗，請手動選取文字複製。");
+        });
+}
+
+function clearAll() {
+
+    document.getElementById("bookA").value = "";
+    document.getElementById("bookB").value = "";
+    document.getElementById("level").value = "A1 初級";
+    document.getElementById("topic").value = "";
+    document.getElementById("contentA").value = "";
+    document.getElementById("contentB").value = "";
+    document.getElementById("focus").selectedIndex = 0;
+    document.getElementById("goal").value = "";
+
+    document.getElementById("result").textContent =
+        "請先輸入教材資料，再按下「生成分析提示詞」。";
+}
+</script>
+
+</body>
+</html>

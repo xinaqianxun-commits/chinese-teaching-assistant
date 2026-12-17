@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>華語學習評量與測驗生成器</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", sans-serif;
+    background: #f3f6fa;
+    color: #333;
+}
+
+header {
+    background: #294968;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 10px;
+}
+
+header p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+
+h2 {
+    color: #294968;
+    font-size: 20px;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 18px 0 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd5df;
+    border-radius: 7px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+button {
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 8px 5px 0 0;
+}
+
+.generate {
+    background: #294968;
+    color: white;
+}
+
+.copy {
+    background: #4d8b78;
+    color: white;
+}
+
+.clear {
+    background: #e6e9ed;
+    color: #333;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+#result {
+    white-space: pre-wrap;
+    line-height: 1.7;
+    background: #f7f9fb;
+    border: 1px solid #dce3ea;
+    border-radius: 7px;
+    padding: 18px;
+    min-height: 100px;
+    font-size: 14px;
+}
+
+.note {
+    color: #687887;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #294968;
+    text-decoration: none;
+    font-weight: bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>華語學習評量與測驗生成器</h1>
+    <p>Chinese Assessment & Quiz Generator</p>
+</header>
+
+<div class="container">
+
+<a class="back" href="../index.html">← 返回首頁</a>
+
+<div class="card">
+
+    <h2>一、基本教學資料</h2>
+
+    <label>測驗主題</label>
+    <input type="text" id="topic"
+    placeholder="例如：日常生活、購物、交通">
+
+    <label>學生程度</label>
+    <select id="level">
+        <option value="A1 初級">A1 初級</option>
+        <option value="A2 初級">A2 初級</option>
+        <option value="B1 中級">B1 中級</option>
+        <option value="B2 中高級">B2 中高級</option>
+    </select>
+
+    <label>學生人數</label>
+    <input type="number" id="students"
+    min="1" placeholder="例如：20">
+
+    <label>測驗時間</label>
+    <select id="time">
+        <option value="10 分鐘">10 分鐘</option>
+        <option value="15 分鐘">15 分鐘</option>
+        <option value="20 分鐘">20 分鐘</option>
+        <option value="30 分鐘">30 分鐘</option>
+        <option value="45 分鐘">45 分鐘</option>
+    </select>
+
+</div>
+
+<div class="card">
+
+    <h2>二、測驗內容</h2>
+
+    <label>主要測驗範圍</label>
+    <select id="skill">
+        <option value="生詞能力">生詞能力</option>
+        <option value="語法能力">語法能力</option>
+        <option value="聽力理解">聽力理解</option>
+        <option value="閱讀理解">閱讀理解</option>
+        <option value="口語表達">口語表達</option>
+        <option value="寫作能力">寫作能力</option>
+        <option value="綜合能力">綜合能力</option>
+    </select>
+
+    <label>本次測驗的生詞</label>
+    <textarea id="vocabulary"
+    placeholder="例如：起床、上課、吃飯、回家、休息。"></textarea>
+
+    <label>本次測驗的語法</label>
+    <textarea id="grammar"
+    placeholder="例如：先……再……、因為……所以……、雖然……但是……"></textarea>
+
+    <label>教材或課程內容</label>
+    <textarea id="material"
+    placeholder="可以貼上課文、教材內容或本次課程的重點。"></textarea>
+
+</div>
+
+<div class="card">
+
+    <h2>三、測驗形式與評量方式</h2>
+
+    <label>題目類型</label>
+    <select id="questionType">
+        <option value="選擇題">選擇題</option>
+        <option value="填空題">填空題</option>
+        <option value="配合題">配合題</option>
+        <option value="是非題">是非題</option>
+        <option value="問答題">問答題</option>
+        <option value="混合題型">混合題型</option>
+    </select>
+
+    <label>題目數量</label>
+    <select id="quantity">
+        <option value="5 題">5 題</option>
+        <option value="10 題">10 題</option>
+        <option value="15 題">15 題</option>
+        <option value="20 題">20 題</option>
+    </select>
+
+    <label>測驗難度</label>
+    <select id="difficulty">
+        <option value="基礎">基礎</option>
+        <option value="中等">中等</option>
+        <option value="進階">進階</option>
+        <option value="由簡單到困難">由簡單到困難</option>
+    </select>
+
+    <label>評量方式</label>
+    <select id="assessment">
+        <option value="形成性評量">形成性評量</option>
+        <option value="總結性評量">總結性評量</option>
+        <option value="自我評量">自我評量</option>
+        <option value="同儕評量">同儕評量</option>
+        <option value="教師評量">教師評量</option>
+    </select>
+
+</div>
+
+<div class="card">
+
+    <h2>四、其他教學需求</h2>
+
+    <label>特別要求</label>
+    <textarea id="extra"
+    placeholder="例如：希望題目貼近日常生活，並提供每一題的答案與解釋。"></textarea>
+
+    <button class="generate" onclick="generatePrompt()">
+        生成測驗提示詞
+    </button>
+
+    <button class="clear" onclick="clearAll()">
+        清除內容
+    </button>
+
+</div>
+
+<div class="card">
+
+    <h2>五、生成結果</h2>
+
+    <div id="result">
+        請先輸入測驗資料，再按下「生成測驗提示詞」。
+    </div>
+
+    <button class="copy" onclick="copyResult()">
+        複製提示詞
+    </button>
+
+</div>
+
+</div>
+
+<script>
+
+function generatePrompt() {
+
+    const topic = document.getElementById("topic").value.trim();
+    const level = document.getElementById("level").value;
+    const students = document.getElementById("students").value;
+    const time = document.getElementById("time").value;
+    const skill = document.getElementById("skill").value;
+    const vocabulary = document.getElementById("vocabulary").value.trim();
+    const grammar = document.getElementById("grammar").value.trim();
+    const material = document.getElementById("material").value.trim();
+    const questionType = document.getElementById("questionType").value;
+    const quantity = document.getElementById("quantity").value;
+    const difficulty = document.getElementById("difficulty").value;
+    const assessment = document.getElementById("assessment").value;
+    const extra = document.getElementById("extra").value.trim();
+
+    if (!topic || !students) {
+        alert("請填寫測驗主題及學生人數！");
+        return;
+    }
+
+    const prompt = `
+你是一位專業的華語教師，擅長設計華語測驗、學習評量及教學回饋。
+
+請根據以下條件，設計一份完整的華語學習評量與測驗。
+
+【一、基本教學資料】
+
+測驗主題：${topic}
+學生程度：${level}
+學生人數：${students}
+測驗時間：${time}
+
+【二、測驗內容】
+
+主要測驗能力：${skill}
+
+本次測驗的生詞：
+${vocabulary || "請依照提供的教材內容設計。"}
+
+本次測驗的語法：
+${grammar || "請依照提供的教材內容設計。"}
+
+教材或課程內容：
+${material || "未提供，請以測驗主題為依據設計題目。"}
+
+【三、測驗形式】
+
+題目類型：${questionType}
+題目數量：${quantity}
+測驗難度：${difficulty}
+評量方式：${assessment}
+
+其他要求：
+${extra || "無特別要求。"}
+
+【四、請設計以下內容】
+
+1. 測驗基本資料
+   - 測驗主題
+   - 學生程度
+   - 測驗時間
+   - 測驗目標
+
+2. 測驗題目
+   - 依照指定題型設計題目。
+   - 題目數量必須符合要求。
+   - 題目難度必須符合學生程度。
+   - 題目內容應清楚且容易理解。
+
+3. 題目內容與能力分析
+   - 說明每一題主要測驗的能力。
+   - 說明題目對應的生詞或語法。
+   - 確保題目符合測驗目標。
+
+4. 標準答案
+   - 提供每一題的正確答案。
+   - 選擇題請列出正確選項。
+   - 問答題請提供參考答案。
+
+5. 答案解析
+   - 說明正確答案的原因。
+   - 必要時解釋相關生詞及語法。
+   - 使用學生容易理解的方式說明。
+
+6. 評分標準
+   - 提供各題配分。
+   - 說明總分計算方式。
+   - 提供清楚的評分依據。
+
+7. 教師教學回饋
+   - 分析學生可能出現的錯誤。
+   - 提供教師可以使用的補救教學建議。
+   - 提出後續練習方向。
+
+【五、設計原則】
+
+1. 題目必須符合${level}學生的程度。
+2. 題目內容應以提供的教材與課程資訊為依據。
+3. 不可以出現模糊不清或有多種正確答案的題目。
+4. 每題都必須有明確的答案或評分標準。
+5. 題目總數必須符合${quantity}。
+6. 測驗內容應符合${time}的作答時間。
+7. 請使用繁體中文。
+8. 請以清楚的格式呈現題目、答案及解析。
+
+請開始設計完整的華語學習評量與測驗。
+`;
+
+    document.getElementById("result").textContent = prompt;
+}
+
+function copyResult() {
+
+    const result = document.getElementById("result").textContent;
+
+    if (!result || result.includes("請先輸入測驗資料")) {
+        alert("目前沒有可以複製的內容！");
+        return;
+    }
+
+    navigator.clipboard.writeText(result)
+    .then(() => {
+        alert("提示詞已成功複製！");
+    })
+    .catch(() => {
+        alert("複製失敗，請手動選取文字複製。");
+    });
+}
+
+function clearAll() {
+
+    document.getElementById("topic").value = "";
+    document.getElementById("level").value = "A1 初級";
+    document.getElementById("students").value = "";
+    document.getElementById("time").value = "10 分鐘";
+    document.getElementById("skill").value = "生詞能力";
+    document.getElementById("vocabulary").value = "";
+    document.getElementById("grammar").value = "";
+    document.getElementById("material").value = "";
+    document.getElementById("questionType").value = "選擇題";
+    document.getElementById("quantity").value = "5 題";
+    document.getElementById("difficulty").value = "基礎";
+    document.getElementById("assessment").value = "形成性評量";
+    document.getElementById("extra").value = "";
+
+    document.getElementById("result").textContent =
+    "請先輸入測驗資料，再按下「生成測驗提示詞」。";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>華語教學備課助手</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", sans-serif;
+      background: #f4f6fa;
+      color: #26364a;
+    }
+
+    header {
+      background: #294968;
+      color: white;
+      padding: 55px 25px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    header p {
+      color: #dce8f2;
+      line-height: 1.8;
+    }
+
+    main {
+      max-width: 1050px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    h2 {
+      font-size: 21px;
+      margin: 35px 0 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 14px;
+      border: 1px solid #e4eaf0;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px #253b5515;
+    }
+
+    .number {
+      color: #6486a8;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      margin: 12px 0;
+    }
+
+    .card p {
+      color: #718096;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .status {
+      display: inline-block;
+      color: #567b9e;
+      background: #edf3f8;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #8793a2;
+      font-size: 13px;
+    }
+ .closing-message {
+  text-align: center;
+  padding: 35px 20px;
+  margin: 40px auto;
+  background: #e8eef5;
+  border-radius: 15px;
+}
+
+.closing-message h2 {
+  color: #294968;
+  margin-bottom: 12px;
+}
+
+.closing-message p {
+  color: #536579;
+  line-height: 1.8;
+}
+
+footer {
+  text-align: center;
+  background: #294968;
+  color: white;
+  padding: 25px 15px;
+  margin-top: 50px;
+  line-height: 1.8;
+}
+
+footer p {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 0;
+}
+
+footer small {
+  display: block;
+  opacity: 0.85;
+}
+ /* ===== ナチュラルかわいいデザイン ===== */
+
+body {
+  background: #FAF8F4;
+  color: #4B5360;
+}
+
+/* ヘッダー */
+header {
+  background: linear-gradient(135deg, #829BB5, #A8B9C9);
+  color: white;
+  padding: 45px 20px;
+  border-radius: 0 0 30px 30px;
+}
+
+/* メインタイトル */
+header h1 {
+  letter-spacing: 2px;
+}
+
+/* 説明文 */
+header p {
+  line-height: 1.9;
+}
+
+/* ツールカード */
+.card {
+  background: #FFFFFF;
+  border: 1px solid #EEEAE4;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 5px 15px rgba(100, 110, 120, 0.06);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 22px rgba(100, 110, 120, 0.12);
+}
+
+/* TOOL番号 */
+.number {
+  color: #829BB5;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+/* 完成ラベル */
+.status {
+  background: #F2E5E2;
+  color: #A47F79;
+  border-radius: 20px;
+  padding: 5px 13px;
+  display: inline-block;
+  font-size: 13px;
+}
+
+/* 最後のメッセージ */
+.closing-message {
+  background: #F1EDE7;
+  border-radius: 22px;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.closing-message h2 {
+  color: #718AA3;
+}
+
+.closing-message p {
+  line-height: 2;
+  color: #68717B;
+}
+
+/* フッター */
+footer {
+  background: #829BB5;
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+  border-radius: 25px 25px 0 0;
+  line-height: 1.9;
+}
+ .flower-logo {
+  font-size: 42px;
+  color: #F6E2D8;
+  margin-bottom: 10px;
+  text-align: center;
+}
+.card {
+  position: relative;
+  overflow: hidden;
+}
+
+.card::after {
+  content: "✿";
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 23px;
+  color: #E8D5CE;
+  opacity: 0.8;
+}
+.closing-flower {
+  font-size: 35px;
+  color: #C99D91;
+  margin-bottom: 10px;
+}
+</style>
+</head>
+
+<body>
+
+  <header>
+    <div class="flower-logo">✿</div>
+    <h1>華語教學備課助手</h1>
+    <p>
+      Chinese Teaching Preparation Assistant<br>
+      讓華語教學準備更簡單、更有效率。
+    </p>
+  </header>
+
+  <main>
+
+    <h2>基礎教學工具 BASIC TOOLS</h2>
+
+    <section class="grid">
+
+     <a href="./tool01-vocabulary/index.html"
+   style="text-decoration:none; color:inherit;">
+  <div class="card">
+    <span class="number">TOOL 01</span>
+    <h3>生詞簡報製作提示詞生成器</h3>
+    <p>快速設計生詞教學簡報與課堂活動。</p>
+    <span class="status">立即使用 →</span>
+  </div>
+</a>
+<a href="./tool02-grammar/index.html"
+   style="text-decoration:none; color:inherit;">
+  <div class="card">
+    <span class="number">TOOL 02</span>
+    <h3>語法點簡報製作提示詞生成器</h3>
+    <p>生成語法解說、例句與練習內容。</p>
+    <span class="status">立即使用 →</span>
+  </div>
+</a>
+<a href="./tool03-visual/index.html"
+   style="text-decoration:none; color:inherit;">
+  <div class="card">
+    <span class="number">TOOL 03</span>
+    <h3>生詞示意圖／影片生成器</h3>
+    <p>利用視覺素材幫助學生理解生詞。</p>
+    <span class="status">立即使用 →</span>
+  </div>
+</a>
+
+     <a href="./tool04-textbook/index.html" style="text-decoration:none; color:inherit;">
+  <div class="card">
+    <span class="number">TOOL 04</span>
+    <h3>教材比對與分析助手</h3>
+    <p>比較不同教材的生詞、語法與文章難度。</p>
+    <span class="status">立即使用 →</span>
+  </div>
+</a>
+
+      <a href="./tool05-information-gap/index.html" style="text-decoration:none; color:inherit;">
+  <div class="card">
+    <span class="number">TOOL 05</span>
+    <h3>Information Gap 工作單生成器</h3>
+    <p>設計資訊差活動與學生A、B工作單。</p>
+    <span class="status">立即使用 →</span>
+  </div>
+</a>
+
+    </section>
+
+    <h2>進階教學工具 ADVANCED TOOLS</h2>
+
+    <section class="grid">
+
+     <a href="./tool06-pronunciation/index.html" style="text-decoration:none; color:inherit;">
+  <div class="card">
+    <span class="number">TOOL 06</span>
+    <h3>華語發音教學活動生成器</h3>
+    <p>設計聲調、聲母、韻母與發音練習活動。</p>
+    <span class="status">立即使用 →</span>
+  </div>
+</a>
+
+     <a href="./tool07-lesson-plan/index.html" style="text-decoration:none; color:inherit;">
+  <div class="card">
+    <span class="number">TOOL 07</span>
+    <h3>華語教案設計生成器</h3>
+    <p>生成教學目標、課堂流程與教學活動。</p>
+    <span class="status">立即使用 →</span>
+  </div>
+</a> 
+
+      <a href="./tool08-assessment/index.html" style="text-decoration:none; color:inherit;">
+  <div class="card">
+    <span class="number">TOOL 08</span>
+    <h3>華語學習評量與測驗生成器</h3>
+    <p>設計生詞、語法測驗與學習評量。</p>
+    <span class="status">立即使用 →</span>
+  </div>
+</a>
+
+       </section>
+
+    <section class="closing-message"></section>
+    <div class="closing-flower">❀</div>
+      <h2>讓華語教學變得更簡單！</h2>
+      <p>
+        從教材設計、教學活動到學習評量，<br>
+        讓 AI 協助你準備每一堂華語課。
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>華語教學備課助手</p>
+    <small>Chinese Teaching Assistant © 2026</small>
+    <small>讓教學更有效率，讓學習更有趣。</small>
+  </footer>
+
+</body>
+</html>

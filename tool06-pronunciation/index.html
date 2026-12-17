@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>華語發音教學活動生成器</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", sans-serif;
+    background: #f3f6fa;
+    color: #333;
+}
+
+header {
+    background: #294968;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 10px;
+}
+
+header p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+
+h2 {
+    color: #294968;
+    font-size: 20px;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 18px 0 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd5df;
+    border-radius: 7px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+button {
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 8px 5px 0 0;
+}
+
+.generate {
+    background: #294968;
+    color: white;
+}
+
+.copy {
+    background: #4d8b78;
+    color: white;
+}
+
+.clear {
+    background: #e6e9ed;
+    color: #333;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+#result {
+    white-space: pre-wrap;
+    line-height: 1.7;
+    background: #f7f9fb;
+    border: 1px solid #dce3ea;
+    border-radius: 7px;
+    padding: 18px;
+    min-height: 100px;
+    font-size: 14px;
+}
+
+.note {
+    color: #687887;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #294968;
+    text-decoration: none;
+    font-weight: bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>華語發音教學活動生成器</h1>
+    <p>Chinese Pronunciation Activity Generator</p>
+</header>
+
+<div class="container">
+
+<a class="back" href="../index.html">← 返回首頁</a>
+
+<div class="card">
+
+    <h2>一、基本教學資料</h2>
+
+    <label>教學主題</label>
+    <input type="text" id="topic"
+    placeholder="例如：普通話四聲、聲母、韻母">
+
+    <label>學生程度</label>
+    <select id="level">
+        <option value="A1 初級">A1 初級</option>
+        <option value="A2 初級">A2 初級</option>
+        <option value="B1 中級">B1 中級</option>
+        <option value="B2 中高級">B2 中高級</option>
+    </select>
+
+    <label>學生母語</label>
+    <select id="language">
+        <option value="日語">日語</option>
+        <option value="英語">英語</option>
+        <option value="韓語">韓語</option>
+        <option value="越南語">越南語</option>
+        <option value="其他語言">其他語言</option>
+    </select>
+
+    <label>學生人數</label>
+    <input type="number" id="students"
+    min="1" placeholder="例如：20">
+
+    <label>教學時間</label>
+    <select id="time">
+        <option value="10 分鐘">10 分鐘</option>
+        <option value="15 分鐘">15 分鐘</option>
+        <option value="20 分鐘">20 分鐘</option>
+        <option value="30 分鐘">30 分鐘</option>
+        <option value="45 分鐘">45 分鐘</option>
+    </select>
+
+</div>
+
+<div class="card">
+
+    <h2>二、發音教學內容</h2>
+
+    <label>發音教學類型</label>
+    <select id="type">
+        <option value="聲調教學">聲調教學</option>
+        <option value="聲母教學">聲母教學</option>
+        <option value="韻母教學">韻母教學</option>
+        <option value="聲調與變調教學">聲調與變調教學</option>
+        <option value="整體發音練習">整體發音練習</option>
+    </select>
+
+    <label>具體教學內容</label>
+    <textarea id="content"
+    placeholder="例如：第一聲、第二聲、第三聲、第四聲；或是 zh、ch、sh 等。"></textarea>
+
+    <label>學生常見的發音困難</label>
+    <textarea id="difficulty"
+    placeholder="例如：學生容易混淆第二聲和第三聲，無法準確掌握聲調變化。"></textarea>
+
+    <label>希望使用的教學方式</label>
+    <select id="method">
+        <option value="遊戲式教學">遊戲式教學</option>
+        <option value="音樂與節奏教學">音樂與節奏教學</option>
+        <option value="肢體動作教學">肢體動作教學</option>
+        <option value="圖片與視覺教學">圖片與視覺教學</option>
+        <option value="同儕互動與配對練習">同儕互動與配對練習</option>
+        <option value="多元教學方式結合">多元教學方式結合</option>
+    </select>
+
+</div>
+
+<div class="card">
+
+    <h2>三、教學目標與其他需求</h2>
+
+    <label>教學目標</label>
+    <textarea id="goal"
+    placeholder="例如：學生能夠正確辨別並讀出普通話四個基本聲調。"></textarea>
+
+    <label>其他教學要求</label>
+    <textarea id="extra"
+    placeholder="例如：希望活動有趣、簡單易懂，並且讓每位學生都有練習機會。"></textarea>
+
+    <button class="generate" onclick="generatePrompt()">
+        生成發音教學提示詞
+    </button>
+
+    <button class="clear" onclick="clearAll()">
+        清除內容
+    </button>
+
+</div>
+
+<div class="card">
+
+    <h2>四、生成結果</h2>
+
+    <div id="result">
+        請先輸入教學資料，再按下「生成發音教學提示詞」。
+    </div>
+
+    <button class="copy" onclick="copyResult()">
+        複製提示詞
+    </button>
+
+</div>
+
+</div>
+
+<script>
+
+function generatePrompt() {
+
+    const topic = document.getElementById("topic").value.trim();
+    const level = document.getElementById("level").value;
+    const language = document.getElementById("language").value;
+    const students = document.getElementById("students").value;
+    const time = document.getElementById("time").value;
+    const type = document.getElementById("type").value;
+    const content = document.getElementById("content").value.trim();
+    const difficulty = document.getElementById("difficulty").value.trim();
+    const method = document.getElementById("method").value;
+    const goal = document.getElementById("goal").value.trim();
+    const extra = document.getElementById("extra").value.trim();
+
+    if (!topic || !students || !content) {
+        alert("請填寫教學主題、學生人數及具體教學內容！");
+        return;
+    }
+
+    const prompt = `
+你是一位專業的華語教師，擅長設計華語語音教學與發音練習活動。
+
+請根據以下條件，設計一份完整的華語發音教學方案。
+
+【一、基本教學資料】
+
+教學主題：${topic}
+學生程度：${level}
+學生母語：${language}
+學生人數：${students}
+教學時間：${time}
+
+【二、發音教學內容】
+
+教學類型：${type}
+具體教學內容：${content}
+
+學生常見的發音困難：
+${difficulty || "請依照學生程度分析可能的發音困難。"}
+
+希望使用的教學方式：
+${method}
+
+【三、教學目標】
+
+${goal || "請依照教學內容設定明確的學習目標。"}
+
+其他要求：
+${extra || "無特別要求。"}
+
+【四、請設計以下教學內容】
+
+1. 發音知識說明
+   - 清楚解釋本次教學的發音重點。
+   - 使用學生容易理解的方式說明。
+   - 提供正確的發音示例。
+
+2. 學習困難分析
+   - 分析${language}母語學生可能遇到的發音問題。
+   - 說明容易混淆的發音。
+   - 提供教師可以使用的糾正方式。
+
+3. 發音教學方法
+   - 提供至少三種不同的教學方法。
+   - 可以結合手勢、音樂、節奏、圖片或遊戲。
+   - 避免只使用重複跟讀的方式。
+
+4. 課堂活動設計
+   - 設計至少三個有趣的發音練習活動。
+   - 說明活動目的、進行方式及所需材料。
+   - 讓學生有實際開口練習的機會。
+
+5. 練習題設計
+   - 設計聽辨練習。
+   - 設計發音練習。
+   - 設計簡單的口語應用練習。
+   - 提供參考答案。
+
+6. 教學流程
+   - 將${time}的教學時間分配成不同階段。
+   - 說明教師與學生各自的任務。
+   - 安排適當的複習與評量。
+
+7. 學習成果評量
+   - 提供簡單的發音評量標準。
+   - 說明如何確認學生是否達成學習目標。
+
+【五、設計原則】
+
+1. 所有內容必須符合${level}學生的程度。
+2. 考慮${language}母語學生的發音特點。
+3. 教學內容要清楚、具體且容易實際操作。
+4. 請提供正確的漢語拼音與聲調標示。
+5. 請使用繁體中文回答。
+6. 請以表格整理教學流程與活動內容。
+
+請開始設計完整的華語發音教學方案。
+`;
+
+    document.getElementById("result").textContent = prompt;
+}
+
+function copyResult() {
+
+    const result = document.getElementById("result").textContent;
+
+    if (!result || result.includes("請先輸入教學資料")) {
+        alert("目前沒有可以複製的內容！");
+        return;
+    }
+
+    navigator.clipboard.writeText(result)
+    .then(() => {
+        alert("提示詞已成功複製！");
+    })
+    .catch(() => {
+        alert("複製失敗，請手動選取文字複製。");
+    });
+}
+
+function clearAll() {
+
+    document.getElementById("topic").value = "";
+    document.getElementById("level").value = "A1 初級";
+    document.getElementById("language").value = "日語";
+    document.getElementById("students").value = "";
+    document.getElementById("time").value = "10 分鐘";
+    document.getElementById("type").value = "聲調教學";
+    document.getElementById("content").value = "";
+    document.getElementById("difficulty").value = "";
+    document.getElementById("method").value = "遊戲式教學";
+    document.getElementById("goal").value = "";
+    document.getElementById("extra").value = "";
+
+    document.getElementById("result").textContent =
+    "請先輸入教學資料，再按下「生成發音教學提示詞」。";
+}
+
+</script>
+
+</body>
+</html>
